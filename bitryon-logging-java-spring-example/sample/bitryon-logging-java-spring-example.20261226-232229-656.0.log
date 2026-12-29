@@ -1,0 +1,617 @@
+2026-12-27T04:22:29.664Z||IofvPBUKd8IEeTz7||CONF||
+[{
+	"BootInfo": {
+		"program": "1.2.2-1231321.jar",
+		"region": "use-1",
+		"version": "1.2.3",
+		"external-ip": "12.2.2.2",
+		"internal-ip": "12.2.2.2",
+		"platform": {
+			"cloud": "aws"
+		}
+	},
+	"AppNodeConfig": {
+		"httpHeaderIdType": 1,
+		"applicationName": "bitryon-logging-java-spring-example",
+		"hostId": "node-123.test.test"
+	},
+	"Github": {
+		"host": "https://github.com/",
+		"repository": "RepoOwner/bitryon-logging-java-spring-example",
+		"branch": "master",
+		"commit": "xxxxxxx",
+		"sourcePaths": [
+			"src/main/java"
+		]
+	},
+	"LoggerConfig": {
+		"fileName": "./logs/bitryon-logging-java-spring-example",
+		"fileMaxLength": 536870912,
+		"logDateTimeFormat": "yyyy-MM-dd HH:mm:ss.SSS",
+		"loggerSchemaVersion": "1.0",
+		"logLight": false,
+		"logPretty": true,
+		"printFile": true,
+		"printStdout": true,
+		"logAsync": true,
+		"logSanitizerPatterns": [
+			"/JSON/*Service*.java*.service.*UserService*#*//EMPTY(driverLisenceId)/*/MASK$2(name)//DATE_FORMATER(birthday)",
+			"/JSON/*MedicService*#*/MTIzNDU2NzgxMjM0NTY3ODEyMzQ1Njc4/AES(driverLisenceId)/*/MASK$2(name)/yyyy-MM-dd HH:mm:ss.ssss/DATE_FORMATER(birthday)",
+			"/JSON/*.java*.Medic*#*/*/MASK$4(deceases)/yyyy-MM-dd HH:mm:ss.ssss/DATE_FORMATER(timeCreated)",
+			"/HTTP/*LoggingHttpRequestWebReader#readHttpRequest*/MTIzNDU2NzgxMjM0NTY3ODEyMzQ1Njc4/AES(driverLisenceId)/*/MASK$2(name)//SKIP(birthday)"
+		]
+	}
+}]
+2026-12-27 04:22:33.711|http-nio-80-exec-1#40|5tWhnv0dsP8Jp8xX0SfIKwRwvRSll7VJ|1|HTTP|
+LoggingHttpRequestWebReader.java#io.bitryon.logger.spring.LoggingHttpRequestWebReader#readHttpRequest#31|
+[null,{
+	"remoteHost": "0:0:0:0:0:0:0:1:61409"
+},{
+	"method": "GET"
+},{
+	"requestURL": "http://localhost/api/user/save"
+},{
+	"headers": {}
+},{
+	"body": {
+		"name": [
+			"br***ng"
+		],
+		"driverLisenceId": [
+			"6unq9XnrLfyeBSGpBVBftm"
+		],
+		"age": [
+			"1001"
+		]
+	}
+}]
+2026-12-27 04:22:34.109|http-nio-80-exec-1#40|5tWhnv0dsP8Jp8xX0SfIKwRwvRSll7VJ|2|JSON|
+ForStaticMethod.java#io.bitryon.example.web.test.ForStaticMethod#runStatic#15#|
+[{
+	"userId": 0
+}]
+2026-12-27 04:22:34.110|http-nio-80-exec-1#40|5tWhnv0dsP8Jp8xX0SfIKwRwvRSll7VJ|3|JSON|
+ForStaticMethod.java#io.bitryon.example.web.test.ForStaticMethod#runStatic#15#R|
+["e1d2fb44-c29c-4925-93cc-99081578eaf8"]
+2026-12-27 04:22:34.125|http-nio-80-exec-1#40|5tWhnv0dsP8Jp8xX0SfIKwRwvRSll7VJ|4|JSON|
+UserService.java#io.bitryon.example.web.service.rpc.UserService#save#0#|
+[{
+	"user": {
+		"name": "br***ng",
+		"id": 0,
+		"driverLisenceId": "",
+		"birthday": null,
+		"age": 1001
+	}
+}]
+2026-12-27 04:22:34.880|http-nio-80-exec-9#48|5tWhnv0dsP8Jp8xX0SfIKwRwvRSll7VJ|4-1|HTTP|
+LoggingHttpRequestWebReader.java#io.bitryon.logger.spring.LoggingHttpRequestWebReader#readHttpRequest#31|
+[null,{
+	"remoteHost": "127.0.0.1:61421"
+},{
+	"method": "POST"
+},{
+	"requestURL": "http://localhost/remote_api/user/save"
+},{
+	"headers": {}
+},{
+	"body": {}
+}]
+2026-12-27 04:22:35.175|http-nio-80-exec-9#48|5tWhnv0dsP8Jp8xX0SfIKwRwvRSll7VJ|4-2|JSON|
+UserServiceImpl.java#io.bitryon.example.web.service.rpc.UserServiceImpl#save#62#|
+[{
+	"user": {
+		"name": "br***ng",
+		"id": 0,
+		"driverLisenceId": "",
+		"birthday": null,
+		"age": 1001
+	}
+}]
+2026-12-27 04:22:35.176|http-nio-80-exec-9#48|5tWhnv0dsP8Jp8xX0SfIKwRwvRSll7VJ|4-3|JSON|
+UserServiceImpl.java#io.bitryon.example.web.service.rpc.UserServiceImpl#save#62#R|
+[{
+	"name": "br***ng",
+	"id": 789,
+	"driverLisenceId": "",
+	"birthday": "Sun Aug 10 09:42:17 EDT 2025",
+	"age": 1001
+}]
+2026-12-27 04:22:35.228|http-nio-80-exec-1#40|5tWhnv0dsP8Jp8xX0SfIKwRwvRSll7VJ|5|JSON|
+UserService.java#io.bitryon.example.web.service.rpc.UserService#save#0#R|
+[{
+	"name": "br***ng",
+	"id": 789,
+	"driverLisenceId": "",
+	"birthday": "Sun Aug 10 09:42:17 EDT 2025",
+	"age": 1001
+}]
+2026-12-27 04:22:35.228|http-nio-80-exec-1#40|5tWhnv0dsP8Jp8xX0SfIKwRwvRSll7VJ|6|JSON|
+ForStaticMethod.java#io.bitryon.example.web.test.ForStaticMethod#runStatic#15#|
+[{
+	"userId": 789
+}]
+2026-12-27 04:22:35.228|http-nio-80-exec-1#40|5tWhnv0dsP8Jp8xX0SfIKwRwvRSll7VJ|7|JSON|
+ForStaticMethod.java#io.bitryon.example.web.test.ForStaticMethod#runStatic#15#R|
+["e1d2fb44-c29c-4925-93cc-99081578eaf8"]
+2026-12-27 04:22:36.173|http-nio-80-exec-10#49|C31VHPbpTQuH0Xbn4FOG8yK1hD0KJNeO|1|HTTP|
+LoggingHttpRequestWebReader.java#io.bitryon.logger.spring.LoggingHttpRequestWebReader#readHttpRequest#31|
+[null,{
+	"remoteHost": "0:0:0:0:0:0:0:1:61409"
+},{
+	"method": "GET"
+},{
+	"requestURL": "http://localhost/api/medic/save"
+},{
+	"headers": {}
+},{
+	"body": {
+		"id": [
+			"123"
+		],
+		"deceases": [
+			"unkown"
+		]
+	}
+}]
+2026-12-27 04:22:36.186|http-nio-80-exec-10#49|C31VHPbpTQuH0Xbn4FOG8yK1hD0KJNeO|2|JSON|
+MedicConditionController.java#io.bitryon.example.web.controller.MedicConditionController#save#68|
+["save request paylod, should be with trace",{
+	"id": 123,
+	"deceases": "unko**",
+	"timeCreated": "1970-01-01 00:00:00.0000",
+	"userId": 0
+}]
+2026-12-27 04:22:36.188|http-nio-80-exec-10#49|C31VHPbpTQuH0Xbn4FOG8yK1hD0KJNeO|3|JSON|
+ForStaticMethod.java#io.bitryon.example.web.test.ForStaticMethod#query#11#|
+[{
+	"userId": 1798345356188,
+	"page": null
+}]
+2026-12-27 04:22:36.189|http-nio-80-exec-10#49|C31VHPbpTQuH0Xbn4FOG8yK1hD0KJNeO|4|JSON|
+ForStaticMethod.java#io.bitryon.example.web.test.ForStaticMethod#query#11#R|
+["461bc1a5-77c5-4f90-abdc-3f82274ee729"]
+2026-12-27 04:22:36.195|http-nio-80-exec-10#49|C31VHPbpTQuH0Xbn4FOG8yK1hD0KJNeO|5|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#save#48#|
+[{
+	"condition": {
+		"id": 123,
+		"deceases": "unko**",
+		"timeCreated": "1970-01-01 00:00:00.0000",
+		"userId": 0
+	}
+}]
+2026-12-27 04:22:36.195|http-nio-80-exec-10#49|C31VHPbpTQuH0Xbn4FOG8yK1hD0KJNeO|6|JSON|
+MedicDAO.java#io.bitryon.example.web.dao.MedicDAO#save#36#|
+[{
+	"condition": {
+		"id": 123,
+		"deceases": "unko**",
+		"timeCreated": "1970-01-01 00:00:00.0000",
+		"userId": 0
+	}
+}]
+2026-12-27 04:22:36.196|http-nio-80-exec-10#49|C31VHPbpTQuH0Xbn4FOG8yK1hD0KJNeO|7|JSON|
+MedicDAO.java#io.bitryon.example.web.dao.MedicDAO#save#36#R|
+[{
+	"id": 123,
+	"deceases": "unko**",
+	"timeCreated": "1970-01-01 00:00:00.0000",
+	"userId": 0
+}]
+2026-12-27 04:22:36.196|http-nio-80-exec-10#49|C31VHPbpTQuH0Xbn4FOG8yK1hD0KJNeO|8|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#save#54|
+[{
+	"userId": 0
+}]
+2026-12-27 04:22:36.206|http-nio-80-exec-10#49|C31VHPbpTQuH0Xbn4FOG8yK1hD0KJNeO|9|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#save#54R|
+[{
+	"name": "ra***ly",
+	"id": 123,
+	"driverLisenceId": "WcReqeCH5tn7oeSNcfHyL1Ae04Q0waysU4hlSdiLtYZ",
+	"birthday": "2025-08-10 13:42:17.0017",
+	"age": null
+}]
+2026-12-27 04:22:36.207|http-nio-80-exec-10#49|C31VHPbpTQuH0Xbn4FOG8yK1hD0KJNeO|10|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#save#48#R|
+[{
+	"medicConditionDO": {
+		"id": 123,
+		"deceases": "unko**",
+		"timeCreated": "1970-01-01 00:00:00.0000",
+		"userId": 0
+	},
+	"user": {
+		"name": "ra***ly",
+		"id": 123,
+		"driverLisenceId": "WcReqeCH5tn7oeSNcfHyL1Ae04Q0waysU4hlSdiLtYZ",
+		"birthday": "2025-08-10 13:42:17.0017",
+		"age": null
+	}
+}]
+2026-12-27 04:22:36.198|http-nio-80-exec-2#41|C31VHPbpTQuH0Xbn4FOG8yK1hD0KJNeO|8-1|HTTP|
+LoggingHttpRequestWebReader.java#io.bitryon.logger.spring.LoggingHttpRequestWebReader#readHttpRequest#31|
+[null,{
+	"remoteHost": "127.0.0.1:61421"
+},{
+	"method": "POST"
+},{
+	"requestURL": "http://localhost/remote_api/user/get_by_id"
+},{
+	"headers": {}
+},{
+	"body": {}
+}]
+2026-12-27 04:22:36.200|http-nio-80-exec-2#41|C31VHPbpTQuH0Xbn4FOG8yK1hD0KJNeO|8-2|JSON|
+UserServiceImpl.java#io.bitryon.example.web.service.rpc.UserServiceImpl#getById#26#|
+[{
+	"userId": 0
+}]
+2026-12-27 04:22:36.200|http-nio-80-exec-2#41|C31VHPbpTQuH0Xbn4FOG8yK1hD0KJNeO|8-3|TEXT|
+UserServiceImpl.java#io.bitryon.example.web.service.rpc.UserServiceImpl#getById#31|
+This should be remote service, will be with trace for user 0
+2026-12-27 04:22:36.203|http-nio-80-exec-2#41|C31VHPbpTQuH0Xbn4FOG8yK1hD0KJNeO|8-4|JSON|
+UserServiceImpl.java#io.bitryon.example.web.service.rpc.UserServiceImpl#getById#26#R|
+[{
+	"name": "ra***ly",
+	"id": 123,
+	"driverLisenceId": "",
+	"birthday": "Sun Aug 10 09:42:17 EDT 2025",
+	"age": null
+}]
+2026-12-27 04:22:36.908|http-nio-80-exec-3#42|kasex3VhICeR72C1tVensfiZCFnMINlz|1|HTTP|
+LoggingHttpRequestWebReader.java#io.bitryon.logger.spring.LoggingHttpRequestWebReader#readHttpRequest#31|
+[null,{
+	"remoteHost": "0:0:0:0:0:0:0:1:61409"
+},{
+	"method": "GET"
+},{
+	"requestURL": "http://localhost/api/medic/test_async_email"
+},{
+	"headers": {}
+},{
+	"body": {}
+}]
+2026-12-27 04:22:36.912|http-nio-80-exec-3#42|kasex3VhICeR72C1tVensfiZCFnMINlz|2|JSON|
+SMTPEmailScheduler.java#io.bitryon.example.web.service.SMTPEmailScheduler#unHookedThreadDelivery#41#|
+[{
+	"recipient": "test@email.email",
+	"verificationUrl": "http://localhost/unHookedThreadDelivery/1798345356910"
+}]
+2026-12-27 04:22:36.920|http-nio-80-exec-3#42|kasex3VhICeR72C1tVensfiZCFnMINlz|3|JSON|
+SMTPEmailScheduler.java#io.bitryon.example.web.service.SMTPEmailScheduler#unHookedThreadDelivery#41#R|
+[null]
+2026-12-27 04:22:37.723|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|1|HTTP|
+LoggingHttpRequestWebReader.java#io.bitryon.logger.spring.LoggingHttpRequestWebReader#readHttpRequest#31|
+[null,{
+	"remoteHost": "0:0:0:0:0:0:0:1:61409"
+},{
+	"method": "GET"
+},{
+	"requestURL": "http://localhost/api/medic/query"
+},{
+	"headers": {}
+},{
+	"body": {
+		"session_id": [
+			"xxx"
+		],
+		"offset": [
+			"0"
+		],
+		"size": [
+			"123"
+		]
+	}
+}]
+2026-12-27 04:22:37.729|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|2|JSON|
+ForStaticMethod.java#io.bitryon.example.web.test.ForStaticMethod#runStatic#15#|
+[{
+	"userId": 1798345357729
+}]
+2026-12-27 04:22:37.729|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|3|JSON|
+ForStaticMethod.java#io.bitryon.example.web.test.ForStaticMethod#runStatic#15#R|
+["e1d2fb44-c29c-4925-93cc-99081578eaf8"]
+2026-12-27 04:22:37.732|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|4|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#query#28#|
+[{
+	"sessionId": "xxx",
+	"page": {
+		"size": 123,
+		"offset": 0
+	}
+}]
+2026-12-27 04:22:37.734|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|5|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#query#29|
+[{
+	"sessionId": "xxx"
+}]
+2026-12-27 04:22:37.748|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|6|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#query#29R|
+[{
+	"name": "ra***ly",
+	"id": 456,
+	"driverLisenceId": "WcReqeCH5tn7oeSNcfHyL1Ae04Q0waysU4hlSdiLtYZ",
+	"birthday": "2025-08-10 13:42:17.0017",
+	"age": null
+}]
+2026-12-27 04:22:37.750|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|7|JSON|
+MedicDAO.java#io.bitryon.example.web.dao.MedicDAO#query#17#|
+[{
+	"userId": 456,
+	"page": {
+		"size": 123,
+		"offset": 0
+	}
+}]
+2026-12-27 04:22:37.750|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|8|JSON|
+MedicDAO.java#io.bitryon.example.web.dao.MedicDAO#query#17#R|
+[[
+	{
+		"id": 321,
+		"deceases": "idk,***ever",
+		"timeCreated": "5490-12-21 05:31:51.0051",
+		"userId": 123
+	},
+	{
+		"id": 654,
+		"deceases": "idk,***ever",
+		"timeCreated": "9011-12-11 11:03:42.0042",
+		"userId": 456
+	},
+	{
+		"id": 987,
+		"deceases": "idk,***ever",
+		"timeCreated": "12532-11-29 16:35:33.0033",
+		"userId": 789
+	}
+]]
+2026-12-27 04:22:37.750|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|9|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#callSelfInvocation#68#|
+[{
+	"testString": "xxx"
+}]
+2026-12-27 04:22:37.750|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|10|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#callSelfInvocation_protected#73#|
+[{
+	"testString": "xxx"
+}]
+2026-12-27 04:22:37.752|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|11|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#callSelfInvocation_friendly#78#|
+[{
+	"testString": "xxx"
+}]
+2026-12-27 04:22:37.753|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|12|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#callSelfInvocation_private#83#|
+[{
+	"testString": "xxx"
+}]
+2026-12-27 04:22:37.753|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|13|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#callSelfInvocation_final#88#|
+[{
+	"testString": "xxx"
+}]
+2026-12-27 04:22:37.753|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|14|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#callSelfInvocation_final#88#R|
+["1798345357753"]
+2026-12-27 04:22:37.753|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|15|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#callSelfInvocation_private#83#R|
+["1798345357753"]
+2026-12-27 04:22:37.753|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|16|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#callSelfInvocation_friendly#78#R|
+["1798345357753"]
+2026-12-27 04:22:37.754|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|17|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#callSelfInvocation_protected#73#R|
+["1798345357754"]
+2026-12-27 04:22:37.754|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|18|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#callSelfInvocation#68#R|
+["1798345357754"]
+2026-12-27 04:22:37.755|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|19|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#lambda$0#38|
+[{
+	"userId": 123
+}]
+2026-12-27 04:22:37.761|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|20|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#lambda$0#38R|
+[{
+	"name": "ra***ly",
+	"id": 123,
+	"driverLisenceId": "WcReqeCH5tn7oeSNcfHyL1Ae04Q0waysU4hlSdiLtYZ",
+	"birthday": "2025-08-10 13:42:17.0017",
+	"age": null
+}]
+2026-12-27 04:22:37.761|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|21|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#lambda$0#38|
+[{
+	"userId": 456
+}]
+2026-12-27 04:22:37.765|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|22|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#lambda$0#38R|
+[{
+	"name": "ra***ly",
+	"id": 123,
+	"driverLisenceId": "WcReqeCH5tn7oeSNcfHyL1Ae04Q0waysU4hlSdiLtYZ",
+	"birthday": "2025-08-10 13:42:17.0017",
+	"age": null
+}]
+2026-12-27 04:22:37.766|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|23|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#lambda$0#38|
+[{
+	"userId": 789
+}]
+2026-12-27 04:22:37.769|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|24|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#lambda$0#38R|
+[{
+	"name": "ra***ly",
+	"id": 123,
+	"driverLisenceId": "WcReqeCH5tn7oeSNcfHyL1Ae04Q0waysU4hlSdiLtYZ",
+	"birthday": "2025-08-10 13:42:17.0017",
+	"age": null
+}]
+2026-12-27 04:22:37.770|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|25|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#query#28#R|
+[[
+	{
+		"medicConditionDO": {
+			"id": 321,
+			"deceases": "idk,***ever",
+			"timeCreated": "5490-12-21 05:31:51.0051",
+			"userId": 123
+		},
+		"user": {
+			"name": "ra***ly",
+			"id": 123,
+			"driverLisenceId": "WcReqeCH5tn7oeSNcfHyL1Ae04Q0waysU4hlSdiLtYZ",
+			"birthday": "2025-08-10 13:42:17.0017",
+			"age": null
+		}
+	},
+	{
+		"medicConditionDO": {
+			"id": 654,
+			"deceases": "idk,***ever",
+			"timeCreated": "9011-12-11 11:03:42.0042",
+			"userId": 456
+		},
+		"user": {
+			"name": "ra***ly",
+			"id": 123,
+			"driverLisenceId": "WcReqeCH5tn7oeSNcfHyL1Ae04Q0waysU4hlSdiLtYZ",
+			"birthday": "2025-08-10 13:42:17.0017",
+			"age": null
+		}
+	},
+	{
+		"medicConditionDO": {
+			"id": 987,
+			"deceases": "idk,***ever",
+			"timeCreated": "12532-11-29 16:35:33.0033",
+			"userId": 789
+		},
+		"user": {
+			"name": "ra***ly",
+			"id": 123,
+			"driverLisenceId": "WcReqeCH5tn7oeSNcfHyL1Ae04Q0waysU4hlSdiLtYZ",
+			"birthday": "2025-08-10 13:42:17.0017",
+			"age": null
+		}
+	}
+]]
+2026-12-27 04:22:37.757|http-nio-80-exec-6#45|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|19-1|HTTP|
+LoggingHttpRequestWebReader.java#io.bitryon.logger.spring.LoggingHttpRequestWebReader#readHttpRequest#31|
+[null,{
+	"remoteHost": "127.0.0.1:61421"
+},{
+	"method": "POST"
+},{
+	"requestURL": "http://localhost/remote_api/user/get_by_id"
+},{
+	"headers": {}
+},{
+	"body": {}
+}]
+2026-12-27 04:22:37.758|http-nio-80-exec-6#45|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|19-2|JSON|
+UserServiceImpl.java#io.bitryon.example.web.service.rpc.UserServiceImpl#getById#26#|
+[{
+	"userId": 123
+}]
+2026-12-27 04:22:37.758|http-nio-80-exec-6#45|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|19-3|TEXT|
+UserServiceImpl.java#io.bitryon.example.web.service.rpc.UserServiceImpl#getById#31|
+This should be remote service, will be with trace for user 123
+2026-12-27 04:22:37.758|http-nio-80-exec-6#45|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|19-4|JSON|
+UserServiceImpl.java#io.bitryon.example.web.service.rpc.UserServiceImpl#getById#26#R|
+[{
+	"name": "ra***ly",
+	"id": 123,
+	"driverLisenceId": "",
+	"birthday": "Sun Aug 10 09:42:17 EDT 2025",
+	"age": null
+}]
+2026-12-27 04:22:37.767|http-nio-80-exec-8#47|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|23-1|HTTP|
+LoggingHttpRequestWebReader.java#io.bitryon.logger.spring.LoggingHttpRequestWebReader#readHttpRequest#31|
+[null,{
+	"remoteHost": "127.0.0.1:61421"
+},{
+	"method": "POST"
+},{
+	"requestURL": "http://localhost/remote_api/user/get_by_id"
+},{
+	"headers": {}
+},{
+	"body": {}
+}]
+2026-12-27 04:22:37.768|http-nio-80-exec-8#47|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|23-2|JSON|
+UserServiceImpl.java#io.bitryon.example.web.service.rpc.UserServiceImpl#getById#26#|
+[{
+	"userId": 789
+}]
+2026-12-27 04:22:37.768|http-nio-80-exec-8#47|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|23-3|TEXT|
+UserServiceImpl.java#io.bitryon.example.web.service.rpc.UserServiceImpl#getById#31|
+This should be remote service, will be with trace for user 789
+2026-12-27 04:22:37.768|http-nio-80-exec-8#47|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|23-4|JSON|
+UserServiceImpl.java#io.bitryon.example.web.service.rpc.UserServiceImpl#getById#26#R|
+[{
+	"name": "ra***ly",
+	"id": 123,
+	"driverLisenceId": "",
+	"birthday": "Sun Aug 10 09:42:17 EDT 2025",
+	"age": null
+}]
+2026-12-27 04:22:37.745|http-nio-80-exec-5#44|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|5-1|HTTP|
+LoggingHttpRequestWebReader.java#io.bitryon.logger.spring.LoggingHttpRequestWebReader#readHttpRequest#31|
+[null,{
+	"remoteHost": "127.0.0.1:61421"
+},{
+	"method": "POST"
+},{
+	"requestURL": "http://localhost/remote_api/user/get_by_session_id"
+},{
+	"headers": {}
+},{
+	"body": {}
+}]
+2026-12-27 04:22:37.746|http-nio-80-exec-5#44|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|5-2|JSON|
+UserServiceImpl.java#io.bitryon.example.web.service.rpc.UserServiceImpl#getBySessionId#45#|
+[{
+	"sessionId": "xxx"
+}]
+2026-12-27 04:22:37.746|http-nio-80-exec-5#44|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|5-3|JSON|
+UserServiceImpl.java#io.bitryon.example.web.service.rpc.UserServiceImpl#getBySessionId#45#R|
+[{
+	"name": "ra***ly",
+	"id": 456,
+	"driverLisenceId": "",
+	"birthday": "Sun Aug 10 09:42:17 EDT 2025",
+	"age": null
+}]
+2026-12-27 04:22:37.763|http-nio-80-exec-7#46|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|21-1|HTTP|
+LoggingHttpRequestWebReader.java#io.bitryon.logger.spring.LoggingHttpRequestWebReader#readHttpRequest#31|
+[null,{
+	"remoteHost": "127.0.0.1:61421"
+},{
+	"method": "POST"
+},{
+	"requestURL": "http://localhost/remote_api/user/get_by_id"
+},{
+	"headers": {}
+},{
+	"body": {}
+}]
+2026-12-27 04:22:37.764|http-nio-80-exec-7#46|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|21-2|JSON|
+UserServiceImpl.java#io.bitryon.example.web.service.rpc.UserServiceImpl#getById#26#|
+[{
+	"userId": 456
+}]
+2026-12-27 04:22:37.764|http-nio-80-exec-7#46|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|21-3|TEXT|
+UserServiceImpl.java#io.bitryon.example.web.service.rpc.UserServiceImpl#getById#31|
+This should be remote service, will be with trace for user 456
+2026-12-27 04:22:37.764|http-nio-80-exec-7#46|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|21-4|JSON|
+UserServiceImpl.java#io.bitryon.example.web.service.rpc.UserServiceImpl#getById#26#R|
+[{
+	"name": "ra***ly",
+	"id": 123,
+	"driverLisenceId": "",
+	"birthday": "Sun Aug 10 09:42:17 EDT 2025",
+	"age": null
+}]

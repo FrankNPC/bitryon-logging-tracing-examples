@@ -12,7 +12,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 
-import io.bitryon.example.web.kafka.KafkaExampleProducer;
+//import io.bitryon.example.web.kafka.KafkaExampleProducer;
 import io.bitryon.example.web.model.MedicCondition;
 import io.bitryon.example.web.model.MedicConditionDO;
 import io.bitryon.example.web.model.Page;
@@ -43,8 +43,9 @@ public class MedicConditionController {
 	@Resource
 	SMTPEmailScheduler emailScheduler;
 
-	@Resource
-	KafkaExampleProducer kafkaMessageProducer;
+	// uncomment it for test, if you have kafka server.
+//	@Resource
+//	KafkaExampleProducer kafkaMessageProducer;
 	
 	// Hit the api with URL: http://localhost/api/medic/query?session_id=xxx&offset=0&size=123
 	@RequestMapping(value = "/medic/query", produces=MediaType.APPLICATION_JSON_VALUE)
@@ -61,7 +62,7 @@ public class MedicConditionController {
 		return JsonToString(queryRet, callback);
 	}
 
-	// Hit the api with URL: http://localhost/api/medic/save?id=123&deceases=unkown
+	// Hit the api with URL: http://localhost/api/medic/save?id=123&deceases=unkown&birthday=1754833337123
 	@RequestMapping(value = "/medic/save", produces=MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<String> save(@RequestParam(value = "callback", defaultValue="") String callback,
 			MedicCondition medicCondition) throws JsonProcessingException {
@@ -93,7 +94,7 @@ public class MedicConditionController {
 	@RequestMapping(value = "/medic/publish")
 	public ResponseEntity<String> publishMessage(@RequestParam String message) {
 		ForStaticMethod.runStatic(0L);
-		kafkaMessageProducer.sendMessage(message);
+//		kafkaMessageProducer.sendMessage(message);
 		return ResponseEntity.ok("Message sent to Kafka: " + message);
 	}
 	

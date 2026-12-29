@@ -3,7 +3,7 @@ package io.bitryon;
 import io.bitryon.example.java.kafka.KafkaExampleConsumer;
 import io.bitryon.example.java.kafka.KafkaExampleProducer;
 import io.bitryon.logger.boostrap.LoggingMethodIntercepter;
-import io.bitryon.logger.boostrap.LoggingProxyInitiation;
+import io.bitryon.logger.boostrap.LoggingAgentInitiation;
 import io.bitryon.logger.provider.LoggerFactory;
 import io.bitryon.logger.provider.LoggerProvider;
 
@@ -12,7 +12,7 @@ public class BitryonJavaExampleBootApplication {
 	public static void main(String[] args) {
 //		// must load before everything. or add in META-INF/spring.factories 
 		// 1: load logger agent
-		LoggingProxyInitiation.premain(null);
+		LoggingAgentInitiation.premain(null);
 
 		// 2: load logger configure
 		LoggerProvider provider = LoggerFactory.getLoggerProvider();

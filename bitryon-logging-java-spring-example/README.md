@@ -171,14 +171,14 @@ Sample:
 ```java
 	// In Spring 
 	public static void main(String[] args) {
-		//io.bitryon.logger.boostrap.LoggingProxyInitiation.premain(null); // must load before everything. or add https://github.com/FrankNPC/bitryon-logging-tracing-examples/blob/master/bitryon-logging-java-spring-example/src/main/resources/META-INF/spring.factories 
+		//io.bitryon.logger.boostrap.LoggingAgentInitiation.premain(null); // must load before everything. or add https://github.com/FrankNPC/bitryon-logging-tracing-examples/blob/master/bitryon-logging-java-spring-example/src/main/resources/META-INF/spring.factories 
 		new SpringApplicationBuilder(ServerBootApplication.class).run(args);
 		}
 	
 	// In java
 	public static void main(String[] args) {
 		// 1: load logger agent
-		LoggingProxyInitiation.premain(null);
+		LoggingAgentInitiation.premain(null);
 
 		// 2: load logger configure
 		LoggerProvider provider = LoggerProvider.getProvider("bitryon_log.properties", null);
@@ -198,7 +198,7 @@ Sample:
 ```
 
  * 2: load the jar with javaagent: java -javaagent:bitryon-logger-1.0.1.jar= -jar your-app.jar
- * 3: add io.bitryon.logger.spring.LoggingProxyInitiationSpringApplicationRunListener to META-INF/spring.factories
+ * 3: add io.bitryon.logger.spring.LoggingAgentInitiationSpringApplicationRunListener to META-INF/spring.factories
  
  * In general, either one of above should be enough,
  * X: It may not work on final methods. For interface, try proxy and AOP pointcut
