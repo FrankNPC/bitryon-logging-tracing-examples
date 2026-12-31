@@ -5,9 +5,9 @@
 
 Why bitryon logger?
 
-bitryon logger is a tracer and a logger both. Developers only need to annotate methods and classes to log the parameters and return as trace without writing any logs manually.
+bitryon logger is a logging and tracing automation framework. Developers only need to annotate methods and classes to log the parameters and return as trace without writing any logs manually.
 
-bitryon logger is the next generation logger and tracing solution, seamlessly unify logs across services as workflow, sanitize sensitive/personal identification information/PII content painlessly, and test supports against models and services.
+As the next generation logger and tracing solution, bitryon logger seamlessly unify logs across services as traceable workflow, sanitize sensitive/personal identification information/PII content painlessly, and test supports against models and services.
 
 1: logging could be much ambiguous leading the troubleshoot very exhausted. with bitryon logger, just configuration can cover all of necessary logs. bitryon logger also support writing logs to the tracing by your own. -- with proper configuration even no need to write a single log.
 
