@@ -52,6 +52,11 @@ public class MedicService {
 ```
 ## 5. Sample
 ```
+2026-12-27 04:22:37.766|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|23|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#lambda$0#38|
+[{
+	"userId": 789
+}]
 2026-12-27 04:22:37.769|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|24|JSON|
 MedicService.java#io.bitryon.example.web.service.MedicService#lambda$0#38R|
 [{
@@ -60,7 +65,7 @@ MedicService.java#io.bitryon.example.web.service.MedicService#lambda$0#38R|
 	"driverLisenceId": "WcReqeCH5tn7oeSNcfHyL1Ae04Q0waysU4hlSdiLtYZ",
 	"birthday": "2025-08-10 13:42:17.0017",
 	"age": null
-}]
+}]
 ```
 
 Detailed APIs: [API Document](https://www.bitryon.io/doc/index.html)
