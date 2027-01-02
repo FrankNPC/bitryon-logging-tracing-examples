@@ -1,6 +1,8 @@
 ![Java](https://img.shields.io/badge/Java-9+-orange?logo=java)
 ![Maven Central](https://img.shields.io/badge/Maven%20Central-available-blue?logo=apachemaven)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-brightgreen?logo=springboot)
+![OpenTelemetry](https://img.shields.io/badge/observability-OpenTelemetry-blueviolet?logo=opentelemetry)
+![Terraform](https://img.shields.io/badge/Terraform-purple?logo=Terraform)
 ![License](https://img.shields.io/badge/License-Apache%202.0-lightgrey?logo=open-source-initiative)
 
 Why bitryon logger?
