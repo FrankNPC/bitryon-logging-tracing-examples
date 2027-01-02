@@ -5,11 +5,10 @@
 ![Terraform](https://img.shields.io/badge/Terraform-purple?logo=Terraform)
 ![License](https://img.shields.io/badge/License-Apache%202.0-lightgrey?logo=open-source-initiative)
 
-Why bitryon logger?
 
-bitryon logger is a logging and tracing automation framework. Developers only need to annotate methods and classes to log the parameters and return as trace without writing any logs manually.
+bitryon logger is next generation logging and tracing automation framework. 
+Developers only need to annotate methods or classes by @Logging to log the parameters and return as trace.
 
-As the next generation logger and tracing solution, bitryon logger seamlessly unify logs across services as traceable workflow, sanitize sensitive/personal identification information/PII content painlessly, and test supports against models and services.
 
 # Quick start in spring
 
@@ -68,7 +67,7 @@ MedicService.java#io.bitryon.example.web.service.MedicService#lambda$0#38R|
 }]
 ```
 
-Detailed APIs: [API Document](https://www.bitryon.io/doc/index.html)
+Detailed Document: [API Document](https://www.bitryon.io/doc/index.html)
 
 OpenTelemetry: [bitryon-logger-opentelemetry](https://github.com/FrankNPC/bitryon-logger-opentelemetry) 
 
