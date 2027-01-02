@@ -17,7 +17,7 @@ Developers only need to annotate methods or classes by @Logging to log the param
 <dependency>
   <groupId>io.bitryon</groupId>
   <artifactId>bitryon-logger-spring-boot-starter</artifactId>
-  <version>1.0-SNAPSHOT</version> <!--  new version https://repo1.maven.org/maven2/io/bitryon/bitryon-logger-spring-boot-starter -->
+  <version>1.0.80</version>
 </dependency>
 ```
 
@@ -28,7 +28,8 @@ bitryon:
     file-name: ./logs/${spring.application.name} 
     file-max-length: 536870912
     log-sanitizer-patterns: >
-      /JSON/*MedicService*#*/MTIzNDU2NzgxMjM0NTY3ODEyMzQ1Njc4/AES(driverLisenceId)/*/MASK$2(name)/yyyy-MM-dd HH:mm:ss.ssss/DATE_FORMATER(birthday)
+      /JSON/*Service*.java*.service.*UserService*#*/MTIzNDU2NzgxMjM0NTY3ODEyMzQ1Njc4/AES(driverLisenceId)/*/MASK$4(deceases)/*/MASK$2(name)/yyyy-MM-dd HH:mm:ss.ssss/DATE_FORMATER(birthday),
+
 ```
 ## 3. Initiate Logger agent
 ```
@@ -44,27 +45,43 @@ public static void main(String[] args) {
 @Service
 public class MedicService {
     @Logging
-    public List<MedicConditionDO> query(String sessionId, Page page){
-        return null;
-    }
+	public List<MedicConditionDO> query(String sessionId, Page page){
+		// your business logic
+		return null;
+	}
 }
 ```
 ## 5. Sample
 ```
-2026-12-27 04:22:37.766|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|23|JSON|
-MedicService.java#io.bitryon.example.web.service.MedicService#lambda$0#38|
+2026-12-27 04:22:37.732|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|4|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#query#28#|
 [{
-	"userId": 789
+	"sessionId": "xxx",
+	"page": {
+		"size": 123,
+		"offset": 0
+	}
 }]
-2026-12-27 04:22:37.769|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|24|JSON|
-MedicService.java#io.bitryon.example.web.service.MedicService#lambda$0#38R|
-[{
-	"name": "ra***ly",
-	"id": 123,
-	"driverLisenceId": "WcReqeCH5tn7oeSNcfHyL1Ae04Q0waysU4hlSdiLtYZ",
-	"birthday": "2025-08-10 13:42:17.0017",
-	"age": null
-}]
+
+2026-12-27 04:22:37.770|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|25|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#query#28#R|
+[[
+	{
+		"medicConditionDO": {
+			"id": 321,
+			"deceases": "idk,***ever",
+			"timeCreated": "5490-12-21 05:31:51.0051",
+			"userId": 123
+		},
+		"user": {
+			"name": "ra***ly",
+			"id": 123,
+			"driverLisenceId": "WcReqeCH5tn7oeSNcfHyL1Ae04Q0waysU4hlSdiLtYZ",
+			"birthday": "2025-08-10 13:42:17.0017",
+			"age": null
+		}
+	}
+]]
 ```
 
 Detailed Document: [API Document](https://www.bitryon.io/doc/index.html)
