@@ -28,7 +28,7 @@ bitryon:
     file-name: ./logs/${spring.application.name} 
     file-max-length: 536870912
     log-sanitizer-patterns: >
-      /JSON/*Service*.java*.service.*UserService*#*/MTIzNDU2NzgxMjM0NTY3ODEyMzQ1Njc4/AES(driverLisenceId)/*/MASK$4(deceases)/*/MASK$2(name)/yyyy-MM-dd HH:mm:ss.ssss/DATE_FORMATER(birthday),
+      /JSON/*Service*.java*.service.*UserService*#*/MTIzNDU2NzgxMjM0NTY3ODEyMzQ1Njc4/AES(driverLisenceId)/*/MASK$4(deceases)/*/MASK$2(name)/yyyy-MM-dd HH:mm:ss.ssss/DATE_FORMATER(birthday)
 
 ```
 ## 3. Initiate Logger agent
@@ -46,8 +46,8 @@ public static void main(String[] args) {
 public class MedicService {
     @Logging
 	public List<MedicConditionDO> query(String sessionId, Page page){
-		// your business logic
-		return null;
+		// some business logic
+		return queryList;
 	}
 }
 ```
@@ -62,7 +62,6 @@ MedicService.java#io.bitryon.example.web.service.MedicService#query#28#|
 		"offset": 0
 	}
 }]
-
 2026-12-27 04:22:37.770|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|25|JSON|
 MedicService.java#io.bitryon.example.web.service.MedicService#query#28#R|
 [[
