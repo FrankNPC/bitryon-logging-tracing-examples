@@ -9,18 +9,66 @@ bitryon logger is a logging and tracing automation framework. Developers only ne
 
 As the next generation logger and tracing solution, bitryon logger seamlessly unify logs across services as traceable workflow, sanitize sensitive/personal identification information/PII content painlessly, and test supports against models and services.
 
-1: logging could be much ambiguous leading the troubleshoot very exhausted. with bitryon logger, just configuration can cover all of necessary logs. bitryon logger also support writing logs to the tracing by your own. -- with proper configuration even no need to write a single log.
+# Quick start in spring
 
-2: When you access complicated business logic cross services, tracing the payloads would be much challenging. bitryon logger provides logging in language support(No need http proxy/servers) to capture the entire logic traces - no need to search logs any more although we provide.
+## 1: Import spring starter
+```
+<dependency>
+  <groupId>io.bitryon</groupId>
+  <artifactId>bitryon-logger-spring-boot-starter</artifactId>
+  <version>1.0-SNAPSHOT</version> <!--  new version https://repo1.maven.org/maven2/io/bitryon/bitryon-logger-spring-boot-starter -->
+</dependency>
+```
 
-3: when you sanitize sensitive/PII in the logs, the difficulty is you may do it before writing into logs, or other assistances. Simple bitryon logger configurations can convert to the desired mask or encryption without changing code.
+## 2. Configuration yaml
+```
+bitryon:
+  logger:
+    file-name: ./logs/${spring.application.name} 
+    file-max-length: 536870912
+    log-sanitizer-patterns: >
+      /JSON/*MedicService*#*/MTIzNDU2NzgxMjM0NTY3ODEyMzQ1Njc4/AES(driverLisenceId)/*/MASK$2(name)/yyyy-MM-dd HH:mm:ss.ssss/DATE_FORMATER(birthday)
+```
+## 3. Initiate Logger agent
+```
+// In Spring 
+public static void main(String[] args) {
+  io.bitryon.logger.boostrap.LoggingAgentInitiation.premain(null);
+  new SpringApplicationBuilder(ServerBootApplication.class).run(args);
+}
+```
 
-4: with well preserved logs, in batch basis painlessly testing or re-entering the methods that were failed due to bugs or errors turns troubleshooting and datafix an easy job.
+## 4. Automatic logging
+```
+@Service
+public class MedicService {
+    @Logging
+    public List<MedicConditionDO> query(String sessionId, Page page){
+        return null;
+    }
+}
+```
+## 5. Sample
+```
+2026-12-27 04:22:37.769|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|24|JSON|
+MedicService.java#io.bitryon.example.web.service.MedicService#lambda$0#38R|
+[{
+	"name": "ra***ly",
+	"id": 123,
+	"driverLisenceId": "WcReqeCH5tn7oeSNcfHyL1Ae04Q0waysU4hlSdiLtYZ",
+	"birthday": "2025-08-10 13:42:17.0017",
+	"age": null
+}]
+```
 
-5: bitryon logger can co-exist with any logger like log4j.
+Detailed APIs: [API Document](https://www.bitryon.io/doc/index.html)
 
-More details please check out [www.bitryon.io](https://www.bitryon.io) and [bitryon-logging-java-spring-example](https://github.com/FrankNPC/bitryon-logging-tracing-examples/tree/master/bitryon-logging-java-spring-example) 
+OpenTelemetry: [bitryon-logger-opentelemetry](https://github.com/FrankNPC/bitryon-logger-opentelemetry) 
+
+Terraform: [terraform-provider-bitryon](https://github.com/FrankNPC/terraform-provider-bitryon)
+
+Stack trace view: ![Screenshot trace](./Screenshot-trace.png)
+
 
 more language supports coming soon
 
-![Screenshot trace](./Screenshot-trace.png)
