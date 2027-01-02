@@ -12,7 +12,7 @@ Developers only need to annotate methods or classes by @Logging to log the param
 
 # Quick start in spring
 
-## 1: Import spring starter
+## 1: Import spring starter through maven
 ```
 <dependency>
   <groupId>io.bitryon</groupId>
@@ -21,7 +21,7 @@ Developers only need to annotate methods or classes by @Logging to log the param
 </dependency>
 ```
 
-## 2. Configuration yaml
+## 2. Configurate yaml
 ```
 bitryon:
   logger:
@@ -51,7 +51,7 @@ public class MedicService {
 	}
 }
 ```
-## 5. Sample
+## 5. Log Sample
 ```
 2026-12-27 04:22:37.732|http-nio-80-exec-4#43|0kCPW3LC2D0PuHtZHoCqj7gkuBrRERz8|4|JSON|
 MedicService.java#io.bitryon.example.web.service.MedicService#query#28#|
